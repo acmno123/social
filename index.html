@@ -3,61 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中社會段考全攻略｜地理 3-1~4-3 ＋ 歷史 3-1~4-3</title>
+  <title>國中社會段考全攻略｜地理 ＋ 歷史</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-      color: #0f172a;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
-    }
-    .cloze-active .cloze {
-      background-color: #1e293b;
-      color: transparent;
-      border-radius: 5px;
-      padding: 1px 8px;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.2s;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
-    }
-    .cloze-active .cloze.revealed {
-      background-color: #fde047;
-      color: #713f12;
-      font-weight: 800;
-    }
-    .cloze {
-      background-color: #fef08a;
-      color: #854d0e;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-    .nav-pill.active {
-      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-    }
-    .sub-pill-geo.active {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: white;
-    }
-    .sub-pill-his.active {
-      background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
-      color: white;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部玻璃擬態導覽列 -->
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -66,7 +18,7 @@
         </div>
         <div>
           <h1 class="font-black text-lg tracking-tight text-slate-900">國中社會段考全攻略</h1>
-          <p class="text-xs text-slate-500 font-medium">地理 3-1～4-3（中國人口與經濟）× 歷史 3-1～4-3（宋元至明清）</p>
+          <p class="text-xs text-slate-500 font-medium">地理 3-1～4-3 × 歷史 3-1～4-3（模組化多檔版）</p>
         </div>
       </div>
 
@@ -83,38 +35,33 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- ================= 頁面 1：學習總覽 ================= -->
+    <!-- 頁面 1：學習總覽 -->
     <section id="page-home" class="space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div class="relative z-10">
-          <span class="inline-block bg-white/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">2026 段考衝刺系統</span>
-          <h2 class="text-2xl sm:text-3xl font-black mb-2">地理 × 歷史 雙科完整複習站</h2>
-          <p class="text-slate-300 text-sm max-w-2xl mb-6">涵蓋課本全數圖表、手寫筆記公式、朝代時間軸與無限動態題庫，並新增仿會考／段考「閱讀題組」練習。</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">累計作答題數</div>
-              <div id="stat-total" class="text-2xl sm:text-3xl font-black mt-1">0</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">綜合答對率</div>
-              <div id="stat-acc" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0%</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">目前最高連勝</div>
-              <div id="stat-best-streak" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1">0</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">待消滅錯題</div>
-              <div id="stat-mistakes" class="text-2xl sm:text-3xl font-black text-rose-400 mt-1">0</div>
-            </div>
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-xl">
+        <span class="inline-block bg-white/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">段考衝刺系統</span>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">地理 × 歷史 雙科完整複習站</h2>
+        <p class="text-slate-300 text-sm max-w-2xl mb-6">重點、無限出題引擎與段考題組皆已拆分為獨立模組，方便後續持續擴充題目與筆記。</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-xs text-slate-300">累計作答題數</div>
+            <div id="stat-total" class="text-2xl sm:text-3xl font-black mt-1">0</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-xs text-slate-300">綜合答對率</div>
+            <div id="stat-acc" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0%</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-xs text-slate-300">目前最高連勝</div>
+            <div id="stat-best-streak" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1">0</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-xs text-slate-300">待消滅錯題</div>
+            <div id="stat-mistakes" class="text-2xl sm:text-3xl font-black text-rose-400 mt-1">0</div>
           </div>
         </div>
       </div>
 
-      <!-- 雙科章節導航 -->
       <div class="grid lg:grid-cols-2 gap-6">
-        <!-- 地理區塊 -->
         <div class="glass-card rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <div class="flex items-center gap-2">
@@ -129,7 +76,6 @@
           <div id="home-geo-cards" class="space-y-2.5"></div>
         </div>
 
-        <!-- 歷史區塊 -->
         <div class="glass-card rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <div class="flex items-center gap-2">
@@ -146,31 +92,25 @@
       </div>
     </section>
 
-    <!-- ================= 頁面 2：重點整理（獨立頁面） ================= -->
+    <!-- 頁面 2：重點整理 -->
     <section id="page-notes" class="hidden space-y-5">
       <div class="glass-card p-4 rounded-2xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- 科目切換 -->
           <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
             <button onclick="setNoteSubject('GEO')" id="sub-btn-GEO" class="sub-pill-geo active px-4 py-1.5 rounded-lg text-sm font-black transition">🌍 地理重點整理</button>
             <button onclick="setNoteSubject('HIS')" id="sub-btn-HIS" class="sub-pill-his px-4 py-1.5 rounded-lg text-sm font-black text-slate-600 transition">📜 歷史重點整理</button>
           </div>
-
-          <!-- 記憶工具列 -->
           <div class="flex flex-wrap gap-2">
             <button onclick="toggleStarOnly()" id="btn-star" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">⭐ 只看必考核心</button>
             <button onclick="toggleCloze()" id="btn-cloze" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition">🙈 遮罩背誦模式：關</button>
           </div>
         </div>
-
-        <!-- 章節子選單 -->
         <div id="note-chapter-pills" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/70"></div>
       </div>
-
       <div id="notes-container" class="space-y-4"></div>
     </section>
 
-    <!-- ================= 頁面 3：無限題庫小測驗 ================= -->
+    <!-- 頁面 3：無限題庫 -->
     <section id="page-quiz" class="hidden space-y-5">
       <div class="glass-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
@@ -179,11 +119,9 @@
             <option value="GEO">🌍 只練地理 (3-1 ~ 4-3)</option>
             <option value="HIS">📜 只練歷史 (3-1 ~ 4-3)</option>
           </select>
-
           <select id="quiz-scope" onchange="nextQuestion()" class="bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl outline-none">
             <option value="ALL">全部章節範圍</option>
           </select>
-
           <select id="quiz-type" onchange="nextQuestion()" class="bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl outline-none">
             <option value="ALL">全題型隨機（無限變化）</option>
             <option value="SCENE">🧭 情境與史料判斷</option>
@@ -192,13 +130,9 @@
             <option value="MULTI">☑️ 多選題（複選）</option>
           </select>
         </div>
-
-        <div class="flex items-center gap-3">
-          <span class="text-xs font-bold text-slate-500">連勝：<strong id="quiz-streak" class="text-amber-600 text-base font-black">0</strong> 🔥</span>
-        </div>
+        <div class="text-xs font-bold text-slate-500">連勝：<strong id="quiz-streak" class="text-amber-600 text-base font-black">0</strong> 🔥</div>
       </div>
 
-      <!-- 題目主卡片 -->
       <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="flex items-center justify-between">
           <div class="flex flex-wrap items-center gap-2">
@@ -210,7 +144,6 @@
         </div>
 
         <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">題目載入中...</h3>
-
         <div id="q-options" class="space-y-2.5"></div>
 
         <div id="q-multi-submit-wrap" class="hidden pt-2">
@@ -227,1062 +160,39 @@
       </div>
     </section>
 
-    <!-- ================= 頁面 4：模擬段考題組（閱讀題組演練） ================= -->
+    <!-- 頁面 4：模擬段考題組 -->
     <section id="page-exam" class="hidden space-y-5">
       <div class="glass-card p-5 rounded-3xl flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="bg-purple-100 text-purple-800 text-xs font-black px-2.5 py-1 rounded-lg">段考／會考題型特訓</span>
           <h2 class="font-black text-lg text-slate-900 mt-1">長文史料與圖表綜合題組（一題組 3 小題）</h2>
-          <p class="text-xs text-slate-500">模擬學校段考最愛考的「材料閱讀＋跨章節綜合判讀題組」，每次切換隨機抽題！</p>
+          <p class="text-xs text-slate-500">模擬學校段考材料閱讀題組，每次切換隨機抽題。</p>
         </div>
         <div class="flex gap-2">
           <button onclick="loadExamSet('GEO')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">🌍 抽一組地理題組</button>
           <button onclick="loadExamSet('HIS')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">📜 抽一組歷史題組</button>
         </div>
       </div>
-
       <div id="exam-container" class="space-y-5"></div>
     </section>
 
-    <!-- ================= 頁面 5：錯題本 ================= -->
+    <!-- 頁面 5：錯題本 -->
     <section id="page-mistakes" class="hidden space-y-4">
       <div class="glass-card p-4 rounded-2xl flex items-center justify-between">
         <div>
           <h2 class="font-bold text-slate-900">自動錯題收錄本（地理＋歷史）</h2>
-          <p class="text-xs text-slate-500">無論是一般題庫或段考題組，答錯都會自動收錄於此。</p>
+          <p class="text-xs text-slate-500">答錯的題目會自動保存在瀏覽器中。</p>
         </div>
         <button onclick="clearMistakes()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">清空錯題本</button>
       </div>
       <div id="mistakes-list" class="space-y-3"></div>
     </section>
-
   </main>
 
-  <script>
-    // =========================================================================
-    // 1. 完整雙科重點整理資料庫（地理 3-1~4-3 + 歷史 3-1~4-3）
-    // =========================================================================
-    const NOTES_DATA = [
-      // ---------------- 地理 ----------------
-      {
-        subject: 'GEO', id: 'G3-1', code: '3-1', title: '3-1 傳統維生方式', star: true,
-        summary: '以年降水量 500mm 為界分為東農西牧；東部再以秦嶺淮河（750mm）分南稻北麥。',
-        blocks: [{
-          subtitle: '⭐ 東農西牧與南稻北麥核心對照表', star: true,
-          html: `
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
-                <thead class="bg-sky-50 text-sky-950">
-                  <tr>
-                    <th class="border border-slate-200 p-2.5 text-left">區域</th>
-                    <th class="border border-slate-200 p-2.5 text-left">年降水量</th>
-                    <th class="border border-slate-200 p-2.5 text-left">耕作／維生</th>
-                    <th class="border border-slate-200 p-2.5 text-left">主要作物／畜牧特色</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="border border-slate-200 p-2.5 font-bold">東部－南方</td>
-                    <td class="border border-slate-200 p-2.5">&gt; <span class="cloze">750 mm</span></td>
-                    <td class="border border-slate-200 p-2.5">農業（多<span class="cloze">水田</span>）</td>
-                    <td class="border border-slate-200 p-2.5">氣溫高、降水多，作物以<span class="cloze">水稻</span>為主</td>
-                  </tr>
-                  <tr>
-                    <td class="border border-slate-200 p-2.5 font-bold">東部－北方</td>
-                    <td class="border border-slate-200 p-2.5"><span class="cloze">500～750 mm</span></td>
-                    <td class="border border-slate-200 p-2.5">農業（多<span class="cloze">旱田</span>）</td>
-                    <td class="border border-slate-200 p-2.5">氣溫低、降水少，作物以<span class="cloze">小麥、高粱</span>為主</td>
-                  </tr>
-                  <tr>
-                    <td class="border border-slate-200 p-2.5 font-bold">西部地區</td>
-                    <td class="border border-slate-200 p-2.5">&lt; <span class="cloze">500 mm</span></td>
-                    <td class="border border-slate-200 p-2.5">畜牧（河谷綠洲農耕）</td>
-                    <td class="border border-slate-200 p-2.5">草豐區：<span class="cloze">放牧</span>／乾燥新疆：<span class="cloze">逐水草游牧</span>／青藏高原：<span class="cloze">山牧季移</span>（夏天上山、秋天避冬）</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        }]
-      },
-      {
-        subject: 'GEO', id: 'G3-2', code: '3-2', title: '3-2 人口分布與遷移', star: true,
-        summary: '黑河－騰衝線分出東南多、西北少；明清東南沿海向東南亞與臺灣移民形成文化擴散。',
-        blocks: [{
-          subtitle: '⭐ 人口分布比例與文化擴散', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>東半部</strong>：面積占 <span class="cloze">43%</span>，人口卻占全國 <span class="cloze">94%</span>（地形平坦、季風氣候利農耕）。</li>
-              <li><strong>西半部</strong>：面積占 <span class="cloze">57%</span>，人口僅占 <span class="cloze">6%</span>，集中於有水源的<span class="cloze">河谷或綠洲</span>。</li>
-              <li><strong>文化擴散</strong>：<span class="cloze">明清時期</span>東南沿海因山多平原生計困難，居民大量移民至<span class="cloze">東南亞或臺灣</span>，將漢人飲食、宗教習俗帶到移居地。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'GEO', id: 'G3-3', code: '3-3', title: '3-3 人口成長與問題', star: true,
-        summary: '一胎化抑制人口但造成性別比失衡與高齡化；2022年起進入自然增加負成長。',
-        blocks: [{
-          subtitle: '⭐ 課本手寫公式＆人口結構問題', star: true,
-          html: `
-            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm mb-2">
-              <strong>📐 手寫筆記公式：</strong> 人口成長 ＝ <span class="cloze">自然增加（出生－死亡）</span> ＋ <span class="cloze">社會增加（移入－移出）</span>
-            </div>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>一胎化政策（1979年）</strong>：因人口超過<span class="cloze">環境負載力</span>而實施；使自然增加率下降，並在 <span class="cloze">2022年</span> 進入負成長階段。</li>
-              <li><strong>性別比失衡</strong>：傳統<span class="cloze">重男輕女</span>觀念導致男多於女（2024年新生兒性別比約 <span class="cloze">109</span>），政府推廣「生男生女一樣好」並開放二胎、三胎。</li>
-              <li><strong>人口高齡化</strong>：青壯年扶養負擔加重，勞動力短缺。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'GEO', id: 'G4-1', code: '4-1', title: '4-1 農業發展與轉型', star: true,
-        summary: '人均耕地低於世界平均；透過專業化、機械化、生態農業轉型，並以南水北調解決缺水。',
-        blocks: [{
-          subtitle: '⭐ 農業轉型三大方向與「南水北調」', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>轉型方向</strong>：1. <span class="cloze">專業化生產</span>（內蒙古乳牛區）；2. <span class="cloze">機械化耕作</span>（東北平原大面積種稻）；3. <span class="cloze">永續生態農業</span>（山東太陽能誘蟲燈減少農藥）。</li>
-              <li><strong>水資源問題</strong>：農業用水占全國 <span class="cloze">60%</span>。因降水量<span class="cloze">南多北少</span>，興建「<span class="cloze">南水北調</span>」工程，引<span class="cloze">長江</span>流域多餘水量至缺水的<span class="cloze">黃河下游（華北）</span>地區。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'GEO', id: 'G4-2', code: '4-2', title: '4-2 工商業發展與區域差異', star: true,
-        summary: '改革開放設5個經濟特區成為「世界工廠」與「世界市場」；四大經濟區因地制宜。',
-        blocks: [{
-          subtitle: '⭐ 區位要素與四大經濟區策略', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>原料差異</strong>：北部煤、鐵、石油多 ➔ 適合<span class="cloze">鋼鐵、石化</span>等重工業；南部礦產少 ➔ 昔日以輕工業為主。</li>
-              <li><strong>經濟特區（1978年）</strong>：深圳、珠海、汕頭、廈門、海南（位於<span class="cloze">廣東、福建</span>，鄰近港澳台），靠廉價勞工土地吸引外資，成為「<span class="cloze">世界工廠</span>」。</li>
-              <li><strong>四大經濟區</strong>：<strong>東部</strong>（率先發展高科技）；<strong>中部</strong>（煤糧工資低，交通樞紐如武漢）；<strong>東北</strong>（礦產枯竭設備老舊 ➔ <span class="cloze">東北振興</span>轉型新能源旅遊）；<strong>西部</strong>（資源豐富交通不便 ➔ <span class="cloze">西部大開發</span>，西氣東輸、西電東送）。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'GEO', id: 'G4-3', code: '4-3', title: '4-3 經濟發展與全球關連', star: true,
-        summary: '簽署 RCEP 享關稅減免；推動一帶一路消化產能，但引發開發中國家債務與主權爭議。',
-        blocks: [{
-          subtitle: '⭐ RCEP 與 一帶一路正反面影響', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>RCEP（2020年）</strong>：中國與東協、日、韓、澳、紐組成自由貿易區，成員國享<span class="cloze">關稅減免</span>優惠。</li>
-              <li><strong>一帶一路</strong>：「一帶」為<span class="cloze">陸上絲路</span>（經中亞到歐洲）；「一路」為<span class="cloze">21世紀海上絲路</span>。</li>
-              <li><strong>目的與挑戰</strong>：目的在取得穩定<span class="cloze">能源</span>與消化<span class="cloze">過剩工業產能</span>；但造成弱國背負龐大債務與主權糾紛（如2017年<span class="cloze">斯里蘭卡</span>無力償債，將漢班托塔港租借中國99年）。</li>
-            </ul>
-          `
-        }]
-      },
-
-      // ---------------- 歷史 ----------------
-      {
-        subject: 'HIS', id: 'H3-1', code: '3-1', title: '3-1 宋元時期國際的對抗與征戰', star: true,
-        summary: '唐亡後進入五代十國；北宋重文輕武，先後與遼（澶淵之盟）、西夏、金對峙，靖康之禍後南宋偏安。',
-        blocks: [
-          {
-            subtitle: '⭐ 北宋建國與「重文輕武」政策', star: true,
-            html: `
-              <ul class="list-disc pl-5 space-y-1.5 text-sm">
-                <li><strong>建國背景</strong>：唐亡後進入五代十國，軍人掌權政局動盪。960年<span class="cloze">趙匡胤</span>（宋太祖）建北宋，定都<span class="cloze">開封</span>。</li>
-                <li><strong>政策與影響</strong>：為防武人專權，採取「<span class="cloze">重文輕武</span>」（削弱武將權力、由文人指揮軍隊），雖消除內亂，卻造成軍事積弱、無力應付外族的局面。</li>
-              </ul>
-            `
-          },
-          {
-            subtitle: '⭐ 宋、遼、西夏、金 國際關係與關鍵事件', star: true,
-            html: `
-              <div class="overflow-x-auto">
-                <table class="w-full text-sm border-collapse border border-slate-200">
-                  <thead class="bg-amber-50 text-amber-950">
-                    <tr>
-                      <th class="border border-slate-200 p-2 text-left">政權／族群</th>
-                      <th class="border border-slate-200 p-2 text-left">關鍵事件與互動</th>
-                      <th class="border border-slate-200 p-2 text-left">歷史影響（必考）</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="border border-slate-200 p-2 font-bold">遼（契丹）</td>
-                      <td class="border border-slate-200 p-2">取得<span class="cloze">燕雲十六州</span>；1004年宋遼簽訂「<span class="cloze">澶淵之盟</span>」</td>
-                      <td class="border border-slate-200 p-2">宋每年給遼歲幣（銀、絹），雙方以兄弟相稱，維持<span class="cloze">一百多年和平</span></td>
-                    </tr>
-                    <tr>
-                      <td class="border border-slate-200 p-2 font-bold">西夏（黨項）</td>
-                      <td class="border border-slate-200 p-2">盤據西北，與宋戰爭後議和</td>
-                      <td class="border border-slate-200 p-2">宋每年給予歲賜，西夏向宋稱臣</td>
-                    </tr>
-                    <tr>
-                      <td class="border border-slate-200 p-2 font-bold">金（女真）</td>
-                      <td class="border border-slate-200 p-2">北宋聯金滅遼後，1127年金軍攻破開封，俘虜徽宗、欽宗，史稱「<span class="cloze">靖康之禍</span>」</td>
-                      <td class="border border-slate-200 p-2">北宋滅亡；宋室南遷定都<span class="cloze">臨安</span>（杭州），史稱「<span class="cloze">南宋</span>」；<span class="cloze">岳飛</span>抗金留下《滿江紅》（「靖康恥，猶未雪」即指此事）</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            `
-          }
-        ]
-      },
-      {
-        subject: 'HIS', id: 'H3-2', code: '3-2', title: '3-2 蒙古帝國與宋元時期經濟貿易', star: true,
-        summary: '成吉思汗統一蒙古並西征建四大汗國；忽必烈建元朝滅南宋。宋元海外貿易發達、出現世界最早紙幣交子。',
-        blocks: [
-          {
-            subtitle: '⭐ 蒙古崛起與元朝「種族歧視（四等人制）」', star: true,
-            html: `
-              <ul class="list-disc pl-5 space-y-1.5 text-sm">
-                <li><strong>蒙古擴張順序</strong>：13世紀初<span class="cloze">鐵木真</span>統一蒙古被尊為「成吉思汗」 ➔ 聯宋滅金（1234年） ➔ 三次西征建立四大汗國（版圖橫跨歐亞） ➔ <span class="cloze">忽必烈</span>（元世祖）建元朝（第一個由草原民族建立的統一帝國），1279年滅<span class="cloze">南宋</span>。</li>
-                <li><strong>元朝種族差別待遇</strong>：政治與科舉皆保障蒙古人特權，由高至低分為四等：
-                  1. <span class="cloze">蒙古人</span>（地位最高） ➔ 2. <span class="cloze">色目人</span>（西域各族，協助理財） ➔ 3. <span class="cloze">漢人</span>（原金統治下的漢人、契丹、女真） ➔ 4. <span class="cloze">南人</span>（原南宋漢人，地位最低）。</li>
-                <li><strong>元末民變</strong>：皇位繼承紛爭、濫發紙鈔導致物價飛漲，引爆紅巾軍起事，並流傳「<span class="cloze">石人一隻眼，挑動黃河天下反</span>」童謠。</li>
-              </ul>
-            `
-          },
-          {
-            subtitle: '⭐ 宋元國內商業與海外貿易（市舶司、交子）', star: true,
-            html: `
-              <ul class="list-disc pl-5 space-y-1.5 text-sm">
-                <li><strong>農業與城市</strong>：引進越南「<span class="cloze">占城稻</span>」（早熟耐旱）使糧產大增；宋代都城（如開封《清明上河圖》）打破唐代「坊、市」時間與空間限制，出現<span class="cloze">夜市</span>。</li>
-                <li><strong>貨幣革新</strong>：北宋四川地區出現世界最早的紙幣「<span class="cloze">交子</span>」，元代更全面發行紙鈔。</li>
-                <li><strong>海外貿易</strong>：在廣州、泉州等港口設「<span class="cloze">市舶司</span>」管理海關與稅收（成為宋朝重要財政收入）；元朝因陸路交通暢通（設<span class="cloze">驛站</span>）且海運依然興盛，國際貿易更勝前代。</li>
-              </ul>
-            `
-          }
-        ]
-      },
-      {
-        subject: 'HIS', id: 'H3-3', code: '3-3', title: '3-3 宋元時期的文化交流', star: true,
-        summary: '朱熹集理學大成；火藥、活字印刷、指南針西傳改變世界；伊斯蘭教隨色目人傳入。',
-        blocks: [{
-          subtitle: '⭐ 理學、三大科技西傳與宗教交流', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>理學形成</strong>：宋代融合佛、道思想形成「理學」，南宋<span class="cloze">朱熹</span>集大成，其《<span class="cloze">四書集注</span>》成為元、明、清三代科舉考試標準答案。</li>
-              <li><strong>⭐ 三大科技發明與西傳影響</strong>：
-                <br>• <strong>火藥</strong>：宋代運用於戰爭，經<span class="cloze">蒙古西征</span>傳入歐洲 ➔ 摧毀封建城堡，加速歐洲封建制度瓦解。
-                <br>• <strong>活字印刷術</strong>：北宋<span class="cloze">畢昇</span>發明泥活字，取代雕版印刷 ➔ 促進知識快速流通。
-                <br>• <strong>指南針</strong>：宋代運用於航海，經<span class="cloze">阿拉伯人</span>傳入歐洲 ➔ 促成歐洲地理大發現（新航路）。</li>
-              <li><strong>宗教文化交流</strong>：元代交通暢通，大批西域商人來華，使<span class="cloze">伊斯蘭教</span>在中國廣泛傳播（如泉州清淨寺），並帶動天文曆法、醫藥交流。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'HIS', id: 'H4-1', code: '4-1', title: '4-1 明清帝國的建立與擴張', star: true,
-        summary: '朱元璋建明朝廢宰相；鄭和下西洋宣揚國威；李自成滅明後吳三桂引清兵入關，清初採高壓與懷柔統治。',
-        blocks: [{
-          subtitle: '⭐ 明朝興亡與清初統治手段（高壓＋懷柔）', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>明朝建立與集權</strong>：1368年<span class="cloze">朱元璋</span>（明太祖）建明朝，為加強皇權廢除<span class="cloze">宰相</span>制度；明成祖遷都北京並派<span class="cloze">鄭和</span>七次下西洋。</li>
-              <li><strong>明末民變與清兵入關</strong>：明末天災、賦稅沉重，流寇<span class="cloze">李自成</span>攻陷北京（明朝滅亡）；駐守山海關的明將<span class="cloze">吳三桂</span>引清兵入關，開啟清朝統治（康熙、雍正、乾隆「盛世」完成最大疆域版圖）。</li>
-              <li><strong>⭐ 清初統治兩大手段</strong>：
-                <br>• <strong>高壓政策</strong>：頒布「<span class="cloze">剃髮令</span>」（留頭不留髮）、大興「<span class="cloze">文字獄</span>」打擊漢人反清思想。
-                <br>• <strong>懷柔政策</strong>：禮遇明朝遺臣、繼續舉行<span class="cloze">科舉</span>籠絡漢人士大夫。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'HIS', id: 'H4-2', code: '4-2', title: '4-2 明清的經濟與全球貿易', star: true,
-        summary: '朝貢貿易（鄭和下西洋）與海禁政策；新航路開啟後美洲白銀與玉米番薯傳入中國。',
-        blocks: [{
-          subtitle: '⭐ 朝貢貿易、海禁與全球經濟網絡（白銀流入）', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>朝貢貿易</strong>：明清以「天朝」自居，外國須奉表納貢才能貿易，明初派<span class="cloze">鄭和</span>下西洋（最遠達<span class="cloze">非洲東岸</span>），帶動華人移居東南亞。</li>
-              <li><strong>海禁政策</strong>：明初為防倭寇、清初為防臺灣<span class="cloze">鄭氏政權</span>（反清勢力），皆曾實施「<span class="cloze">海禁</span>」，禁止民間私自出海（但走私依然活躍）。</li>
-              <li><strong>⭐ 全球經濟網絡（16世紀新航路後）</strong>：
-                <br>• 歐洲人用<span class="cloze">美洲白銀</span>購買中國的<span class="cloze">絲綢、瓷器、茶葉</span>，使大量白銀流入中國，白銀成為日常交易與繳稅貨幣（一條鞭法）。
-                <br>• 美洲作物（<span class="cloze">玉米、番薯、馬鈴薯</span>）傳入中國，因耐旱耐貧瘠，大幅緩和明清人口暴增的糧食不足問題。</li>
-            </ul>
-          `
-        }]
-      },
-      {
-        subject: 'HIS', id: 'H4-3', code: '4-3', title: '4-3 東亞世界與西方的文化交流', star: true,
-        summary: '利瑪竇西學東漸與雍正禁教（禮儀之爭）；歐洲掀起中國熱；日本鎖國時期透過長崎發展「蘭學」。',
-        blocks: [{
-          subtitle: '⭐ 西學東漸、禁教與日本「蘭學」', star: true,
-          html: `
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>西學東漸</strong>：明末耶穌會傳教士<span class="cloze">利瑪竇</span>來華，尊重中國祭祖習俗，並與<span class="cloze">徐光啟</span>合譯《<span class="cloze">幾何原本</span>》，繪製《坤輿萬國全圖》（介紹五大洲概念）。</li>
-              <li><strong>清朝禁教（禮儀之爭）</strong>：清初羅馬教宗禁止中國教徒祭祖拜孔，引發康熙、雍正不滿，<span class="cloze">雍正</span>下令全面<span class="cloze">禁教</span>，中西文化交流受阻。</li>
-              <li><strong>歐洲中國熱</strong>：17～18世紀傳教士將儒家思想、園林建築（寶塔）、瓷器介紹到歐洲，引發歐洲「<span class="cloze">中國熱</span>」。</li>
-              <li><strong>日本與西方交流</strong>：日本江戶幕府採「<span class="cloze">鎖國</span>」政策（禁天主教），僅允許中國與<span class="cloze">荷蘭</span>商人在<span class="cloze">長崎</span>（出島）貿易，日本人透過荷蘭人學習西方醫學與天文科學，稱為「<span class="cloze">蘭學</span>」。</li>
-            </ul>
-          `
-        }]
-      }
-    ];
-
-    // =========================================================================
-    // 2. 無限動態題庫生成引擎（地理 + 歷史 雙科題庫）
-    // =========================================================================
-    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    const GENERATORS = [
-      // --- 地理題組生成器 ---
-      () => {
-        const rain = randInt(210, 1180);
-        let ans, desc;
-        if (rain < 500) {
-          ans = '畜牧業為主（或河谷綠洲農耕）';
-          desc = `年降水量 ${rain} mm 小於 500 mm，位於中國西部乾燥或高寒區，傳統維生以畜牧為主。`;
-        } else if (rain < 750) {
-          ans = '旱田農業（種植小麥、高粱）';
-          desc = `年降水量 ${rain} mm 介於 500～750 mm，屬於東部－北方地區，多旱田種植小麥、高粱。`;
-        } else {
-          ans = '水田農業（種植水稻）';
-          desc = `年降水量 ${rain} mm 大於 750 mm，屬於東部－南方地區，高溫多雨，以水田種植水稻為主。`;
-        }
-        return {
-          subject: 'GEO', chapter: '3-1', type: 'CALC', typeLabel: '📊 數據判讀',
-          text: `某地測得年平均降水量約為「${rain} mm」。若當地依循中國傳統自然環境條件發展農牧業，最可能出現哪種景觀？`,
-          options: shuffle(['水田農業（種植水稻）', '旱田農業（種植小麥、高粱）', '畜牧業為主（或河谷綠洲農耕）', '熱帶雨林採集業']),
-          answer: ans, explanation: desc
-        };
-      },
-      () => {
-        const birth = randInt(7, 16), death = randInt(6, 13), inM = randInt(1, 5), outM = randInt(2, 7);
-        const total = (birth - death) + (inM - outM);
-        const ans = total > 0 ? `+${total}‰（正成長）` : total < 0 ? `${total}‰（負成長）` : '0‰（零成長）';
-        return {
-          subject: 'GEO', chapter: '3-3', type: 'CALC', typeLabel: '📊 人口公式計算',
-          text: `某市統計：出生率 ${birth}‰、死亡率 ${death}‰、移入率 ${inM}‰、移出率 ${outM}‰。該市當年的「人口成長率」為何？`,
-          options: shuffle([ans, `${birth - death}‰`, `${inM - outM}‰`, `${birth + inM}‰`]),
-          answer: ans,
-          explanation: `人口成長 ＝ 自然增加（${birth}－${death}＝${birth - death}‰）＋ 社會增加（${inM}－${outM}＝${inM - outM}‰）＝ ${total}‰。`
-        };
-      },
-      () => {
-        const cases = [
-          { ch: '4-1', q: '中國興建「南水北調」工程引長江水至華北，促成此工程的最關鍵自然原因為何？', ans: '中國降水量「南多北少」，水資源空間分布極不均勻', opts: ['中國降水量「南多北少」，水資源空間分布極不均勻', '中國地勢「南高北低」，南部河水全靠重力自動向北流', '南方農業完全不需要灌溉用水', '北方氣溫高蒸發弱，水庫不易乾涸'], exp: '受季風影響，中國降水量南多北少，長江水量豐富而黃河下游嚴重缺水，故須跨流域調水。' },
-          { ch: '4-2', q: '1978年中國在深圳、珠海、汕頭、廈門設立首批經濟特區，當時選擇這些地點的最主要區位優勢為何？', ans: '位於東南沿海且鄰近香港、澳門與臺灣，便於吸引外資與僑資', opts: ['位於東南沿海且鄰近香港、澳門與臺灣，便於吸引外資與僑資', '當地煤、鐵、石油蘊藏量居全國之冠', '人口稀少且地勢高聳，利於發展航太工業', '鄰近中亞內陸，便於推動陸上絲路貿易'], exp: '首批經濟特區設於廣東、福建沿海，鄰近港澳台，憑藉交通與廉價勞工吸引外資設廠。' },
-          { ch: '4-3', q: '2017年斯里蘭卡因無力償還港口建設貸款，被迫將漢班托塔港租借中國99年。這反映了「一帶一路」的哪項隱憂？', ans: '開發中國家背負龐大債務，引發主權與利益糾紛', opts: ['開發中國家背負龐大債務，引發主權與利益糾紛', 'RCEP 成員國聯手禁止貨物通過印度洋', '中國國內重工業產能嚴重不足', '海上絲路無法連接南亞與歐洲'], exp: '一帶一路部分參與國經濟體質較弱，無力償債時容易產生債務危機與主權爭議。' }
-        ];
-        const c = rand(cases);
-        return { subject: 'GEO', chapter: c.ch, type: 'SCENE', typeLabel: '🧭 地理情境題', text: c.q, options: shuffle(c.opts), answer: c.ans, explanation: c.exp };
-      },
-
-      // --- 歷史題組生成器 ---
-      () => {
-        const hisCases = [
-          {
-            ch: '3-1',
-            q: '岳飛《滿江紅》寫道：「靖康恥，猶未雪；臣子恨，何時滅！」詞中的「靖康恥」是指哪一歷史事件？',
-            ans: '金軍攻破北宋都城開封，俘虜徽宗、欽宗二帝，北宋滅亡',
-            opts: [
-              '金軍攻破北宋都城開封，俘虜徽宗、欽宗二帝，北宋滅亡',
-              '遼軍南下兵臨澶州，迫使北宋每年繳納銀與絹',
-              '蒙古大軍攻陷臨安，南宋陸秀夫背負幼帝跳海',
-              '李自成攻陷北京，明思宗在煤山自縊身亡'
-            ],
-            exp: '1127年（靖康二年）金兵南下攻陷開封，俘虜徽、欽二帝，史稱「靖康之禍」，北宋隨之滅亡。'
-          },
-          {
-            ch: '3-2',
-            q: '元朝統治期間實施種族差別待遇，在政治任官與科舉考試上皆保障本族特權。若依當時社會地位「由高至低」排列，下列何者正確？',
-            ans: '蒙古人 ➔ 色目人 ➔ 漢人 ➔ 南人',
-            opts: [
-              '蒙古人 ➔ 色目人 ➔ 漢人 ➔ 南人',
-              '蒙古人 ➔ 漢人 ➔ 色目人 ➔ 南人',
-              '色目人 ➔ 蒙古人 ➔ 南人 ➔ 漢人',
-              '蒙古人 ➔ 南人 ➔ 漢人 ➔ 色目人'
-            ],
-            exp: '元朝四等人制依序為：1.蒙古人、2.色目人（西域各族）、3.漢人（原金統治區人民）、4.南人（原南宋人民，地位最低）。'
-          },
-          {
-            ch: '3-2',
-            q: '北宋四川地區商人因鐵錢沉重不便攜帶，發行了世界最早的紙幣「交子」；同時政府在廣州、泉州等地設立專責機構管理海外貿易與稅收。該機構名稱為何？',
-            ans: '市舶司',
-            opts: ['市舶司', '驛站', '理藩院', '總理衙門'],
-            exp: '宋元時期在重要港口設立「市舶司」，類似現代海關，負責管理商船進出與課徵關稅。'
-          },
-          {
-            ch: '3-3',
-            q: '宋代三大科技發明西傳後深刻改變了世界歷史進程。下列「科技發明 ➔ 傳播途徑與影響」的配對，何者完全正確？',
-            ans: '指南針 ➔ 經阿拉伯人傳入歐洲，促成地理大發現',
-            opts: [
-              '指南針 ➔ 經阿拉伯人傳入歐洲，促成地理大發現',
-              '火藥 ➔ 經鄭和下西洋傳入美洲，摧毀印加帝國',
-              '活字印刷術 ➔ 由利瑪竇帶回義大利，開啟文藝復興',
-              '造紙術 ➔ 由忽必烈親自带往英國，促進工業革命'
-            ],
-            exp: '宋代指南針用於航海後，經阿拉伯人傳入歐洲，成為新航路發現的重要條件；火藥則是經蒙古西征傳入歐洲。'
-          },
-          {
-            ch: '4-1',
-            q: '清朝入關初期為鞏固對廣大漢人的統治，採取「高壓」與「懷柔」並行的政策。下列哪項措施屬於「懷柔政策」？',
-            ans: '繼續舉行科舉考試，籠絡漢人士大夫',
-            opts: [
-              '繼續舉行科舉考試，籠絡漢人士大夫',
-              '強迫漢人男子剃髮留辮，違者處死',
-              '大興文字獄，嚴厲審查文人著作思想',
-              '實施海禁遷界令，斷絕沿海居民生計'
-            ],
-            exp: '剃髮令與文字獄屬於打壓反清意識的「高壓政策」；禮遇明朝遺臣與開科舉取士則是拉攏讀書人的「懷柔政策」。'
-          },
-          {
-            ch: '4-2',
-            q: '16世紀新航路開通後，歐洲商人攜帶大量「美洲白銀」來到東亞購買中國的絲綢、瓷器與茶葉。這對明清社會經濟產生了什麼重大影響？',
-            ans: '白銀大量流入中國，成為民間日常交易與政府徵稅的主要貨幣',
-            opts: [
-              '白銀大量流入中國，成為民間日常交易與政府徵稅的主要貨幣',
-              '中國從此廢除所有海禁政策，全面開放民間自由通商',
-              '交子重新取代白銀成為明清唯一法定貨幣',
-              '中國絲綢與瓷器因滯銷而導致手工業市鎮衰落'
-            ],
-            exp: '歐洲人以美洲白銀購買中國商品，使中國成為全球白銀流入中心，白銀進而普及為日常與賦稅貨幣。'
-          },
-          {
-            ch: '4-3',
-            q: '明末耶穌會傳教士利瑪竇來華傳教時，採取尊重中國傳統祭祖習俗的策略，並與中國學者合譯哪一部西方科學經典，將歐幾里得幾何學引入中國？',
-            ans: '《幾何原本》',
-            opts: ['《幾何原本》', '《四書集注》', '《天工開物》', '《本草綱目》'],
-            exp: '利瑪竇與明代學者徐光啟合譯《幾何原本》，開啟明末清初「西學東漸」的科學交流。'
-          },
-          {
-            ch: '4-3',
-            q: '17世紀日本江戶幕府實施「鎖國」政策，嚴禁天主教傳播，但仍允許中國與荷蘭商人在「長崎」貿易。當時日本人透過荷蘭人學習西方醫學、天文學等知識，被稱為什麼？',
-            ans: '蘭學',
-            opts: ['蘭學', '理學', '漢學', '洋務運動'],
-            exp: '鎖國時期日本僅在長崎（出島）與荷蘭通商，日本人稱荷蘭為阿蘭陀，故稱透過荷蘭吸收的西方學術為「蘭學」。'
-          }
-        ];
-        const h = rand(hisCases);
-        return { subject: 'HIS', chapter: h.ch, type: 'SCENE', typeLabel: '📜 史料觀念題', text: h.q, options: shuffle(h.opts), answer: h.ans, explanation: h.exp };
-      },
-
-      // --- 歷史時間順序排列題 (CALC 類別) ---
-      () => {
-        const orders = [
-          {
-            ch: '3-1',
-            q: '請將下列宋元時期的重大歷史事件，依照發生的「時間先後順序」排列：① 靖康之禍、南宋建立 ② 澶淵之盟 ③ 忽必烈建立元朝 ④ 趙匡胤陳橋兵變建北宋',
-            ans: '④ ➔ ② ➔ ① ➔ ③',
-            opts: ['④ ➔ ② ➔ ① ➔ ③', '④ ➔ ① ➔ ② ➔ ③', '② ➔ ④ ➔ ① ➔ ③', '① ➔ ④ ➔ ② ➔ ③'],
-            exp: '正確順序：960年北宋建立(④) ➔ 1004年宋遼澶淵之盟(②) ➔ 1127年靖康之禍北宋亡、南宋建(①) ➔ 1271年忽必烈建元朝(③)。'
-          },
-          {
-            ch: '4-1',
-            q: '請將下列明清之際的重大事件，依照「時間先後順序」排列：① 吳三桂引清兵入關 ② 鄭和下西洋 ③ 雍正下令全面禁教 ④ 李自成攻陷北京，明朝滅亡',
-            ans: '② ➔ ④ ➔ ① ➔ ③',
-            opts: ['② ➔ ④ ➔ ① ➔ ③', '② ➔ ① ➔ ④ ➔ ③', '④ ➔ ② ➔ ① ➔ ③', '① ➔ ② ➔ ④ ➔ ③'],
-            exp: '正確順序：明成祖派鄭和下西洋(②) ➔ 明末流寇李自成攻陷北京(④) ➔ 吳三桂引清兵入關(①) ➔ 清朝雍正皇帝因禮儀之爭下令禁教(③)。'
-          }
-        ];
-        const o = rand(orders);
-        return { subject: 'HIS', chapter: o.ch, type: 'CALC', typeLabel: '⏳ 時間軸排序題', text: o.q, options: shuffle(o.opts), answer: o.ans, explanation: o.exp };
-      },
-
-      // --- 雙科是非陷阱題 (TF) ---
-      () => {
-        const tfList = [
-          { sub: 'HIS', ch: '4-3', stmt: '清初康熙、雍正時期下令「禁教」的主因，是因為傳教士利瑪竇剛來華時拒絕學習中文與儒家經典。', ans: '❌ 錯誤', exp: '錯誤！利瑪竇（明末）尊重中國習俗；清初禁教是因為「羅馬教宗」禁止中國教徒祭祖拜孔（禮儀之爭），引發雍正皇帝不滿。' },
-          { sub: 'HIS', ch: '3-2', stmt: '元朝雖然統治時間不長，但因為橫跨歐亞大陸並廣設「驛站」，使得中西陸路與海上貿易皆非常發達。', ans: '⭕ 正確', exp: '完全正確！元朝驛站制度便利商旅，加上延續宋代市舶司制度，國際貿易極為興盛。' },
-          { sub: 'GEO', ch: '4-3', stmt: '「一帶一路」中的「一帶」是指海上絲路；「一路」是指通往中亞的陸上絲路。', ans: '❌ 錯誤', exp: '剛好相反！「一帶」是陸上絲路（絲綢之路經濟帶），「一路」才是21世紀海上絲路。' },
-          { sub: 'GEO', ch: '3-3', stmt: '中國自 2022 年起人口自然增加率正式轉為負成長，但過去長期一胎化與重男輕女造成的新生兒性別比失衡問題仍需時間緩解。', ans: '⭕ 正確', exp: '完全正確！根據課本圖 1-3-8 與 1-3-9，2022年進入自然增加負成長，且2024年新生兒性別比仍高達 109。' }
-        ];
-        const t = rand(tfList);
-        return { subject: t.sub, chapter: t.ch, type: 'TF', typeLabel: '⚖️ 觀念是非陷阱', text: `請判斷下列敘述是否正確：「${t.stmt}」`, options: ['⭕ 正確', '❌ 錯誤'], answer: t.ans, explanation: t.exp };
-      },
-
-      // --- 雙科多選題 (MULTI) ---
-      () => {
-        const multis = [
-          {
-            sub: 'HIS', ch: '4-2',
-            q: '16世紀歐洲新航路開通後，全球經濟網絡逐漸形成。下列哪些現象是此時期「東亞與世界貿易」的真實寫照？（多選）',
-            opts: [
-              { text: '歐洲人攜帶美洲白銀來到東亞，購買中國的絲綢、瓷器與茶葉', ok: true },
-              { text: '原產於美洲的玉米、番薯傳入中國，緩和了明清人口增加的糧食壓力', ok: true },
-              { text: '明清政府長期鼓勵民間商船自由出海，完全沒有實施過海禁', ok: false },
-              { text: '東南沿海居民為謀生或貿易，大量移居東南亞形成華人聚落', ok: true }
-            ],
-            exp: '明初與清初都曾實施「海禁」，並非完全沒有海禁；其餘三項皆為明清全球貿易與作物傳播的核心史實。'
-          },
-          {
-            sub: 'GEO', ch: '4-2',
-            q: '關於中國「四大經濟區」面臨的問題與發展策略，下列哪些配對是正確的？（多選）',
-            opts: [
-              { text: '東北地區：面臨礦產枯竭、設備老舊 ➔ 推動「東北振興」，轉型新能源與旅遊', ok: true },
-              { text: '西部地區：自然資源豐富但交通不便 ➔ 推動「西部大開發」，進行西氣東輸、西電東送', ok: true },
-              { text: '中部地區：靠海港優勢成為最早設立經濟特區的區域', ok: false },
-              { text: '東部地區：對外開放最早、交通便利，高科技產業具國際競爭力', ok: true }
-            ],
-            exp: '最早設立經濟特區的是「東部沿海」，中部地區屬於內陸樞紐（中部崛起）。'
-          }
-        ];
-        const m = rand(multis);
-        const sOpts = shuffle(m.opts);
-        return {
-          subject: m.sub, chapter: m.ch, type: 'MULTI', typeLabel: '☑️ 多選題（複選）',
-          text: m.q, options: sOpts.map(o => o.text),
-          answer: sOpts.filter(o => o.ok).map(o => o.text), explanation: m.exp
-        };
-      }
-    ];
-
-    // =========================================================================
-    // 3. 模擬段考「閱讀題組」資料庫（每組 1 篇材料 + 3 小題）
-    // =========================================================================
-    const EXAM_SETS = [
-      {
-        subject: 'HIS',
-        title: '【歷史段考題組 A】宋元明清的對外交流與海禁變遷',
-        passage: `閱讀下列三則歷史材料，回答第 1～3 題：<br>
-        <strong>【材料一】</strong> 宋元時期，政府在廣州、泉州、明州等重要港口設立專責機構，負責檢查商船、徵收關稅並接待外商，成為國家財政的重要來源。<br>
-        <strong>【材料二】</strong> 明成祖時期，派遣使節率領龐大船隊七次下西洋，最遠抵達非洲東岸，沿途宣揚國威並進行官方主導的貿易；然而明清兩代也曾多次頒布禁令，限制民間私自出海。<br>
-        <strong>【材料三】</strong> 16世紀後半葉起，西班牙人以馬尼拉為據點，將美洲開採的白銀運來交換中國的絲綢與瓷器；同時，原產於美洲的高產作物也隨之傳入中國山區種植。`,
-        questions: [
-          {
-            q: '1. 【材料一】中宋元政府在港口設立的「專責機構」名稱為何？',
-            opts: ['市舶司', '驛站', '理藩院', '總理衙門'],
-            ans: '市舶司',
-            exp: '宋元時期管理海外貿易與徵收關稅的機構為「市舶司」。'
-          },
-          {
-            q: '2. 關於【材料二】中明清兩代限制民間出海的「禁令（海禁）」，下列因果配對何者正確？',
-            opts: [
-              '清初實施海禁主要是為了封鎖臺灣的鄭氏反清勢力',
-              '明初實施海禁是因為鄭和下西洋花光國庫所有白銀',
-              '海禁實施後，東南沿海從此完全沒有任何走私貿易',
-              '清朝開放海禁後，隨即派遣鄭和再次前往非洲東岸'
-            ],
-            ans: '清初實施海禁主要是為了封鎖臺灣的鄭氏反清勢力',
-            exp: '明初海禁是為了防範倭寇，清初海禁則是為了斷絕臺灣鄭氏政權的物資補給。'
-          },
-          {
-            q: '3. 【材料三】中提到的「原產於美洲的高產作物」傳入中國後，對明清社會帶來什麼影響？',
-            opts: [
-              '玉米、番薯等作物耐旱耐貧瘠，大幅緩和人口暴增的糧食危機',
-              '占城稻成為中國北方黃河流域唯一的糧食作物',
-              '中國農民全面放棄種植水稻，改種歐洲小麥',
-              '導致中國白銀大量外流，引發嚴重的通貨膨脹'
-            ],
-            ans: '玉米、番薯等作物耐旱耐貧瘠，大幅緩和人口暴增的糧食危機',
-            exp: '美洲作物（玉米、番薯、馬鈴薯）適應力強，能在丘陵山坡種植，養活了明清快速成長的人口。'
-          }
-        ]
-      },
-      {
-        subject: 'HIS',
-        title: '【歷史段考題組 B】明末清初的中西文化碰撞與東亞變局',
-        passage: `閱讀下列史料，回答第 1～3 題：<br>
-        16世紀末，歐洲傳教士來到中國，他們穿上儒生服飾、學習漢語，並將西方的天文曆法、幾何學與世界地圖介紹給中國士大夫，同時把中國的儒家經典翻譯介紹回歐洲，在18世紀的歐洲掀起一股藝術與思想風潮。然而到了清朝初期，雙方卻因為「中國教徒能否祭祀祖先與孔子」產生激烈衝突，最終導致清廷下令禁止傳教。與此同時，鄰近的日本也因擔憂天主教勢力威脅幕府統治，實施嚴格的對外管制，僅保留單一港口與特定西方國家通商。`,
-        questions: [
-          {
-            q: '1. 文中提到「穿上儒生服飾、並將幾何學與世界地圖介紹給中國士大夫」的代表性傳教士是誰？',
-            opts: ['利瑪竇', '馬可波羅', '玄奘', '鑑真'],
-            ans: '利瑪竇',
-            exp: '明末耶穌會傳教士利瑪竇採取尊重中國文化的傳教策略，並與徐光啟合譯《幾何原本》。'
-          },
-          {
-            q: '2. 清初因為「能否祭祖拜孔」的禮儀之爭，最終下令全面禁教的清朝皇帝是誰？',
-            opts: ['雍正', '太祖（努爾哈赤）', '宣統', '光緒'],
-            ans: '雍正',
-            exp: '羅馬教宗禁止中國教徒祭祖拜孔，引發康熙不滿，最終由「雍正」皇帝下令全面禁教。'
-          },
-          {
-            q: '3. 文末提到日本實施對外管制（鎖國）期間，僅保留哪一個港口與哪一個西方國家通商，進而發展出「蘭學」？',
-            opts: ['長崎；荷蘭', '東京；英國', '大阪；葡萄牙', '橫濱；西班牙'],
-            ans: '長崎；荷蘭',
-            exp: '日本江戶幕府鎖國時期，僅允許中國與「荷蘭」商人在「長崎（出島）」貿易，透過荷蘭學習西方科學稱為「蘭學」。'
-          }
-        ]
-      },
-      {
-        subject: 'GEO',
-        title: '【地理段考題組 A】中國區域發展差異與跨區資源調配',
-        passage: `閱讀下列中國經濟發展資料，回答第 1～3 題：<br>
-        中國自1978年實施經濟改革開放以來，經濟快速起飛，但也造成沿海與內陸、都市與鄉村的發展落差。為縮小區域差距，中國政府將全國劃分為「東部、中部、東北、西部」四大經濟區，分別制定發展策略：例如針對早期重工業基地面臨資源枯竭的區域推動產業轉型；針對內陸資源豐富但交通不便的區域，則興建長距離管線將天然氣與電力輸往能源需求龐大的東南沿海。此外，為解決華北平原長期缺水問題，政府也推動了大規模的跨流域調水工程。`,
-        questions: [
-          {
-            q: '1. 文中提到「早期重工業基地面臨礦產枯竭、設備老舊，因而推動產業轉型」的是哪一個經濟區？',
-            opts: ['東北地區（東北振興）', '東部地區（東部率先發展）', '中部地區（中部崛起）', '西部地區（西部大開發）'],
-            ans: '東北地區（東北振興）',
-            exp: '東北地區早年重工業發達，現面臨礦產枯竭與設備老化，故推動「東北振興」轉型新能源與旅遊。'
-          },
-          {
-            q: '2. 文中「將天然氣與電力從內陸輸往東南沿海」的西氣東輸、西電東送工程，屬於哪一項區域政策？',
-            opts: ['西部大開發', '中部崛起', '一帶一路', 'RCEP 關稅減免'],
-            ans: '西部大開發',
-            exp: '西部地區能源豐富，透過「西部大開發」的西氣東輸、西電東送支援東部沿海能源需求。'
-          },
-          {
-            q: '3. 文末提到「解決華北平原長期缺水的跨流域調水工程（南水北調）」，主要是將哪一條河川的多餘水量引導至黃河下游？',
-            opts: ['長江', '珠江', '黑龍江', '塔里木河'],
-            ans: '長江',
-            exp: '南水北調主要是引水量豐沛的「長江」流域水資源，北上支援缺水的黃河下游（華北）地區。'
-          }
-        ]
-      },
-      {
-        subject: 'GEO',
-        title: '【地理段考題組 B】中國人口結構轉變與農牧業挑戰',
-        passage: `閱讀下列統計趨勢摘要，回答第 1～3 題：<br>
-        中國人口總數高達14億，約占世界五分之一。為控制人口過快增長，中國於1979年開始實施一胎化政策，使人口自然增加率大幅下滑，並於2022年正式進入人口自然增加負成長階段。人口結構的劇烈變化也連帶影響產業發展：隨著都市化與工商業擴張，第一級產業就業人口比例逐年下降，加上山多平原少導致人均耕地低於世界平均，中國農業必須朝向專業化、機械化與生態農業轉型，才能確保糧食安全。`,
-        questions: [
-          {
-            q: '1. 中國在 1979 年實施一胎化政策，主要是因為當時龐大的人口已經超過環境所能供養的上限。這個地理概念稱為什麼？',
-            opts: ['環境負載力', '人口密度', '文化擴散', '人口性別比'],
-            ans: '環境負載力',
-            exp: '生活環境所能供養的生物數量上限稱為「環境負載力」，超過時會引發糧食與就業不足。'
-          },
-          {
-            q: '2. 一胎化政策雖然減緩了人口總數成長，卻衍生出下列哪兩項最嚴重的「人口組成失衡」問題？',
-            opts: [
-              '性別比失衡（男多於女）與人口高齡化',
-              '幼年人口比例過高與文盲率大幅上升',
-              '西部人口暴增與東部沿海勞動力過剩',
-              '女性人數遠多於男性與出生率暴增'
-            ],
-            ans: '性別比失衡（男多於女）與人口高齡化',
-            exp: '受重男輕女觀念影響造成「性別比失衡」，且少子化使老年人口比例快速攀升（高齡化）。'
-          },
-          {
-            q: '3. 在中國農業轉型過程中，下列哪一個地區因為地廣人稀、地形平坦，最適合發展「大規模機械化耕作」生產糧食？',
-            opts: ['東北平原（如吉林、黑龍江）', '青藏高原牧區', '東南丘陵梯田區', '新疆塔克拉瑪干沙漠'],
-            ans: '東北平原（如吉林、黑龍江）',
-            exp: '東北平原農田面積廣大且平坦，農民普遍使用大型機械化農具收割稻米與小麥。'
-          }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 4. 介面控制與狀態儲存邏輯
-    // =========================================================================
-    let currentQuestion = null;
-    let answered = false;
-    let streak = 0;
-    let bestStreak = Number(localStorage.getItem('soc_best_streak') || 0);
-    let totalAnswered = Number(localStorage.getItem('soc_total') || 0);
-    let totalCorrect = Number(localStorage.getItem('soc_correct') || 0);
-    let mistakes = JSON.parse(localStorage.getItem('soc_mistakes') || '[]');
-    let selectedMulti = new Set();
-
-    let noteSubject = 'GEO';
-    let noteChapter = 'ALL';
-    let starOnly = false;
-    let clozeMode = false;
-
-    function updateStatsUI() {
-      document.getElementById('stat-total').textContent = totalAnswered;
-      const acc = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
-      document.getElementById('stat-acc').textContent = acc + '%';
-      document.getElementById('stat-best-streak').textContent = bestStreak;
-      document.getElementById('stat-mistakes').textContent = mistakes.length;
-      document.getElementById('mistake-badge').textContent = mistakes.length;
-
-      localStorage.setItem('soc_total', totalAnswered);
-      localStorage.setItem('soc_correct', totalCorrect);
-      localStorage.setItem('soc_best_streak', bestStreak);
-      localStorage.setItem('soc_mistakes', JSON.stringify(mistakes));
-    }
-
-    function switchPage(page) {
-      ['home', 'notes', 'quiz', 'exam', 'mistakes'].forEach(p => {
-        document.getElementById('page-' + p).classList.add('hidden');
-        document.getElementById('nav-' + p).classList.remove('active');
-        document.getElementById('nav-' + p).classList.add('text-slate-700');
-      });
-      document.getElementById('page-' + page).classList.remove('hidden');
-      document.getElementById('nav-' + page).classList.add('active');
-      document.getElementById('nav-' + page).classList.remove('text-slate-700');
-
-      if (page === 'notes') renderNotes();
-      if (page === 'quiz' && !currentQuestion) { updateQuizScopeOptions(); nextQuestion(); }
-      if (page === 'exam' && document.getElementById('exam-container').innerHTML === '') loadExamSet('HIS');
-      if (page === 'mistakes') renderMistakes();
-    }
-
-    // 首頁雙科卡片渲染
-    function renderHomeCards() {
-      const geoBox = document.getElementById('home-geo-cards');
-      const hisBox = document.getElementById('home-his-cards');
-
-      geoBox.innerHTML = NOTES_DATA.filter(n => n.subject === 'GEO').map(ch => `
-        <div class="bg-slate-50/90 hover:bg-sky-50/60 p-3.5 rounded-2xl border border-slate-200/80 transition flex items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${ch.title}</div>
-            <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${ch.summary}</p>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button onclick="jumpToNote('GEO', '${ch.code}')" class="bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">筆記</button>
-            <button onclick="jumpToQuiz('GEO', '${ch.code}')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">練習</button>
-          </div>
-        </div>
-      `).join('');
-
-      hisBox.innerHTML = NOTES_DATA.filter(n => n.subject === 'HIS').map(ch => `
-        <div class="bg-slate-50/90 hover:bg-amber-50/60 p-3.5 rounded-2xl border border-slate-200/80 transition flex items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${ch.title}</div>
-            <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${ch.summary}</p>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button onclick="jumpToNote('HIS', '${ch.code}')" class="bg-white border border-slate-200 hover:border-amber-400 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">筆記</button>
-            <button onclick="jumpToQuiz('HIS', '${ch.code}')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">練習</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function jumpToNote(sub, code) {
-      noteSubject = sub;
-      noteChapter = code;
-      switchPage('notes');
-    }
-
-    function jumpToQuiz(sub, code) {
-      document.getElementById('quiz-subject').value = sub;
-      updateQuizScopeOptions();
-      document.getElementById('quiz-scope').value = code;
-      switchPage('quiz');
-      nextQuestion();
-    }
-
-    // 重點整理頁面邏輯
-    function setNoteSubject(sub) {
-      noteSubject = sub;
-      noteChapter = 'ALL';
-      document.getElementById('sub-btn-GEO').className = sub === 'GEO'
-        ? 'sub-pill-geo active px-4 py-1.5 rounded-lg text-sm font-black transition'
-        : 'sub-pill-geo px-4 py-1.5 rounded-lg text-sm font-black text-slate-600 transition';
-      document.getElementById('sub-btn-HIS').className = sub === 'HIS'
-        ? 'sub-pill-his active px-4 py-1.5 rounded-lg text-sm font-black transition'
-        : 'sub-pill-his px-4 py-1.5 rounded-lg text-sm font-black text-slate-600 transition';
-      renderNotes();
-    }
-
-    function setNoteChapter(code) {
-      noteChapter = code;
-      renderNotes();
-    }
-
-    function toggleStarOnly() {
-      starOnly = !starOnly;
-      const btn = document.getElementById('btn-star');
-      btn.classList.toggle('bg-amber-400', starOnly);
-      btn.classList.toggle('text-slate-900', starOnly);
-      renderNotes();
-    }
-
-    function toggleCloze() {
-      clozeMode = !clozeMode;
-      const btn = document.getElementById('btn-cloze');
-      btn.textContent = clozeMode ? '👀 遮罩背誦模式：開（點黑框看答案）' : '🙈 遮罩背誦模式：關';
-      document.getElementById('notes-container').classList.toggle('cloze-active', clozeMode);
-    }
-
-    function renderNotes() {
-      const subChapters = NOTES_DATA.filter(n => n.subject === noteSubject);
-      const pillsBox = document.getElementById('note-chapter-pills');
-      const activeBg = noteSubject === 'GEO' ? 'bg-sky-700 text-white' : 'bg-amber-700 text-white';
-
-      pillsBox.innerHTML = [
-        `<button onclick="setNoteChapter('ALL')" class="px-3 py-1 rounded-lg text-xs font-bold ${noteChapter === 'ALL' ? activeBg : 'bg-slate-100 text-slate-700'}">全部章節</button>`,
-        ...subChapters.map(c => `<button onclick="setNoteChapter('${c.code}')" class="px-3 py-1 rounded-lg text-xs font-bold ${noteChapter === c.code ? activeBg : 'bg-slate-100 text-slate-700'}">${c.title}</button>`)
-      ].join('');
-
-      const list = subChapters.filter(n => noteChapter === 'ALL' || n.code === noteChapter);
-      const container = document.getElementById('notes-container');
-      container.innerHTML = list.map(ch => `
-        <div class="glass-card rounded-2xl overflow-hidden">
-          <div class="${ch.subject === 'GEO' ? 'bg-sky-50/90 border-sky-100' : 'bg-amber-50/90 border-amber-100'} px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-black text-slate-900">${ch.title}</h3>
-            <span class="text-xs text-slate-600 font-medium">${ch.summary}</span>
-          </div>
-          <div class="p-5 space-y-5">
-            ${ch.blocks.filter(b => !starOnly || b.star).map(b => `
-              <div>
-                <h4 class="font-bold text-sm ${ch.subject === 'GEO' ? 'text-sky-900' : 'text-amber-900'} mb-2">${b.subtitle}</h4>
-                <div class="text-slate-700 leading-relaxed">${b.html}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      container.querySelectorAll('.cloze').forEach(el => {
-        el.onclick = () => el.classList.toggle('revealed');
-      });
-    }
-
-    // 無限題庫邏輯
-    function updateQuizScopeOptions() {
-      const sub = document.getElementById('quiz-subject').value;
-      const scopeSel = document.getElementById('quiz-scope');
-      if (sub === 'ALL') {
-        scopeSel.innerHTML = `<option value="ALL">雙科全範圍混合</option>`;
-      } else {
-        const list = NOTES_DATA.filter(n => n.subject === sub);
-        scopeSel.innerHTML = `<option value="ALL">本科全部章節</option>` + list.map(c => `<option value="${c.code}">${c.title}</option>`).join('');
-      }
-    }
-
-    function nextQuestion() {
-      answered = false;
-      selectedMulti.clear();
-      document.getElementById('q-feedback').classList.add('hidden');
-      document.getElementById('q-multi-submit-wrap').classList.add('hidden');
-
-      const sub = document.getElementById('quiz-subject').value;
-      const scope = document.getElementById('quiz-scope').value;
-      const type = document.getElementById('quiz-type').value;
-
-      let candidate = null;
-      for (let i = 0; i < 60; i++) {
-        const q = rand(GENERATORS)();
-        const subOk = sub === 'ALL' || q.subject === sub;
-        const scopeOk = scope === 'ALL' || q.chapter === scope;
-        const typeOk = type === 'ALL' || q.type === type;
-        if (subOk && scopeOk && typeOk) {
-          candidate = q;
-          break;
-        }
-      }
-      if (!candidate) candidate = rand(GENERATORS)();
-      currentQuestion = candidate;
-
-      const subTag = document.getElementById('q-sub-tag');
-      subTag.textContent = candidate.subject === 'GEO' ? '🌍 地理' : '📜 歷史';
-      subTag.className = candidate.subject === 'GEO'
-        ? 'bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg'
-        : 'bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg';
-
-      document.getElementById('q-chapter-tag').textContent = candidate.chapter;
-      document.getElementById('q-type-tag').textContent = candidate.typeLabel;
-      document.getElementById('q-text').textContent = candidate.text;
-
-      const optContainer = document.getElementById('q-options');
-      if (candidate.type === 'MULTI') {
-        document.getElementById('q-multi-submit-wrap').classList.remove('hidden');
-        optContainer.innerHTML = candidate.options.map((opt, idx) => `
-          <button onclick="toggleMultiOpt(this)" data-val="${opt.replace(/"/g, '&quot;')}"
-            class="multi-opt w-full text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-medium text-sm transition flex items-center gap-3">
-            <span class="w-5 h-5 rounded border border-slate-400 flex items-center justify-center text-xs font-bold check-box"></span>
-            <span>${opt}</span>
-          </button>
-        `).join('');
-      } else {
-        optContainer.innerHTML = candidate.options.map(opt => `
-          <button onclick="checkSingleAnswer(this)" data-val="${opt.replace(/"/g, '&quot;')}"
-            class="single-opt w-full text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-900 font-medium text-sm transition">
-            ${opt}
-          </button>
-        `).join('');
-      }
-    }
-
-    function checkSingleAnswer(btn) {
-      if (answered) return;
-      answered = true;
-      const picked = btn.getAttribute('data-val');
-      const isCorrect = picked === currentQuestion.answer;
-
-      document.querySelectorAll('.single-opt').forEach(b => {
-        const val = b.getAttribute('data-val');
-        b.disabled = true;
-        if (val === currentQuestion.answer) {
-          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
-        } else if (val === picked && !isCorrect) {
-          b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
-        }
-      });
-      finalizeAnswer(isCorrect);
-    }
-
-    function toggleMultiOpt(btn) {
-      if (answered) return;
-      const val = btn.getAttribute('data-val');
-      const box = btn.querySelector('.check-box');
-      if (selectedMulti.has(val)) {
-        selectedMulti.delete(val);
-        btn.classList.remove('border-indigo-600', 'bg-indigo-50');
-        box.textContent = '';
-      } else {
-        selectedMulti.add(val);
-        btn.classList.add('border-indigo-600', 'bg-indigo-50');
-        box.textContent = '✓';
-      }
-    }
-
-    function submitMultiAnswer() {
-      if (answered) return;
-      if (selectedMulti.size === 0) return alert('請至少勾選一個選項！');
-      answered = true;
-      document.getElementById('q-multi-submit-wrap').classList.add('hidden');
-
-      const correctSet = new Set(currentQuestion.answer);
-      const isCorrect = selectedMulti.size === correctSet.size && [...selectedMulti].every(x => correctSet.has(x));
-
-      document.querySelectorAll('.multi-opt').forEach(b => {
-        const val = b.getAttribute('data-val');
-        b.disabled = true;
-        if (correctSet.has(val)) {
-          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
-        } else if (selectedMulti.has(val)) {
-          b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
-        }
-      });
-      finalizeAnswer(isCorrect);
-    }
-
-    function finalizeAnswer(isCorrect) {
-      totalAnswered++;
-      if (isCorrect) {
-        totalCorrect++;
-        streak++;
-        if (streak > bestStreak) bestStreak = streak;
-      } else {
-        streak = 0;
-        addMistake(currentQuestion.subject === 'GEO' ? '地理 ' + currentQuestion.chapter : '歷史 ' + currentQuestion.chapter, currentQuestion.text, currentQuestion.answer, currentQuestion.explanation);
-      }
-      document.getElementById('quiz-streak').textContent = streak;
-      updateStatsUI();
-
-      const fb = document.getElementById('q-feedback');
-      const title = document.getElementById('q-result-title');
-      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
-      if (isCorrect) {
-        fb.classList.add('bg-emerald-50', 'border-emerald-200');
-        title.className = 'font-black text-base text-emerald-700';
-        title.textContent = '🎉 答對了！觀念非常精準！';
-      } else {
-        fb.classList.add('bg-rose-50', 'border-rose-200');
-        title.className = 'font-black text-base text-rose-700';
-        title.textContent = '💡 答錯囉！已自動收錄至錯題本';
-      }
-      document.getElementById('q-explanation').textContent = '【詳細解析】' + currentQuestion.explanation;
-    }
-
-    // 模擬段考閱讀題組渲染
-    function loadExamSet(sub) {
-      const sets = EXAM_SETS.filter(s => s.subject === sub);
-      const chosen = rand(sets);
-      const container = document.getElementById('exam-container');
-
-      container.innerHTML = `
-        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div class="border-b border-slate-200 pb-4">
-            <span class="${sub === 'GEO' ? 'bg-sky-600' : 'bg-amber-600'} text-white text-xs font-bold px-3 py-1 rounded-lg">${sub === 'GEO' ? '🌍 地理段考題組' : '📜 歷史段考題組'}</span>
-            <h3 class="font-black text-xl text-slate-900 mt-2">${chosen.title}</h3>
-          </div>
-          <div class="bg-slate-100/90 border-l-4 ${sub === 'GEO' ? 'border-sky-600' : 'border-amber-600'} p-4 sm:p-5 rounded-r-2xl text-sm sm:text-base leading-relaxed text-slate-800">
-            ${chosen.passage}
-          </div>
-          <div class="space-y-6">
-            ${chosen.questions.map((item, qIdx) => {
-              const opts = shuffle(item.opts);
-              return `
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3" id="exam-q-${qIdx}">
-                  <p class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</p>
-                  <div class="grid sm:grid-cols-2 gap-2">
-                    ${opts.map(opt => `
-                      <button onclick="answerExamSubQ(${qIdx}, this, '${item.ans.replace(/'/g, "\\'")}', '${item.exp.replace(/'/g, "\\'")}', '${sub}', '${item.q.replace(/'/g, "\\'")}')"
-                        data-val="${opt.replace(/"/g, '&quot;')}"
-                        class="exam-opt-${qIdx} text-left p-3 rounded-xl border border-slate-200 hover:border-slate-800 text-xs sm:text-sm font-medium transition">
-                        ${opt}
-                      </button>
-                    `).join('')}
-                  </div>
-                  <div id="exam-fb-${qIdx}" class="hidden text-xs sm:text-sm p-3 rounded-xl"></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function answerExamSubQ(qIdx, btn, ans, exp, sub, qText) {
-      const buttons = document.querySelectorAll('.exam-opt-' + qIdx);
-      if (buttons[0].disabled) return;
-      const picked = btn.getAttribute('data-val');
-      const isOk = picked === ans;
-
-      buttons.forEach(b => {
-        b.disabled = true;
-        const val = b.getAttribute('data-val');
-        if (val === ans) b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
-        else if (val === picked && !isOk) b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
-      });
-
-      totalAnswered++;
-      if (isOk) totalCorrect++;
-      else addMistake((sub === 'GEO' ? '地理段考題組' : '歷史段考題組'), qText, ans, exp);
-      updateStatsUI();
-
-      const fb = document.getElementById('exam-fb-' + qIdx);
-      fb.classList.remove('hidden');
-      fb.classList.add(isOk ? 'bg-emerald-50' : 'bg-rose-50', isOk ? 'text-emerald-900' : 'text-rose-900');
-      fb.innerHTML = `<strong>${isOk ? '🎉 答對！' : '❌ 答錯（已收錄錯題本）'}</strong> ${exp}`;
-    }
-
-    // 錯題本功能
-    function addMistake(tag, text, answer, explanation) {
-      if (!mistakes.some(m => m.text === text)) {
-        mistakes.unshift({
-          tag,
-          text,
-          answer: Array.isArray(answer) ? answer.join(' ／ ') : answer,
-          explanation
-        });
-      }
-    }
-
-    function renderMistakes() {
-      const container = document.getElementById('mistakes-list');
-      if (mistakes.length === 0) {
-        container.innerHTML = `<div class="glass-card p-10 rounded-3xl text-center text-slate-400 text-sm">目前錯題本是空的，繼續保持！🎯</div>`;
-        return;
-      }
-      container.innerHTML = mistakes.map((m, idx) => `
-        <div class="glass-card p-5 rounded-2xl space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-lg">${m.tag}</span>
-            <button onclick="removeMistake(${idx})" class="text-xs text-slate-500 hover:text-emerald-600 font-bold">✓ 已複習熟記，移除</button>
-          </div>
-          <p class="font-bold text-slate-900 text-sm">${m.text}</p>
-          <p class="text-xs text-emerald-700 font-bold">正確答案：${m.answer}</p>
-          <p class="text-xs text-slate-600 bg-slate-100/80 p-3 rounded-xl">${m.explanation}</p>
-        </div>
-      `).join('');
-    }
-
-    function removeMistake(idx) {
-      mistakes.splice(idx, 1);
-      updateStatsUI();
-      renderMistakes();
-    }
-
-    function clearMistakes() {
-      if (confirm('確定要清空所有錯題紀錄嗎？')) {
-        mistakes = [];
-        updateStatsUI();
-        renderMistakes();
-      }
-    }
-
-    // 初始化啟動
-    updateStatsUI();
-    renderHomeCards();
-  </script>
+  <script src="js/notes-geo.js"></script>
+  <script src="js/notes-his.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/exam-sets.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
